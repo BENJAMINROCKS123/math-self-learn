@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4 — Solving Quadratics | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 4 — Solving Quadratics by Factoring</h1>
+    <p class="subtitle">The exact skill you got stuck on earlier</p>
+
+    <h2>1. The big idea</h2>
+    <p>When we have an equation like $x^2 - 5x + 6 = 0$, we want the values of $x$ that make it true.</p>
+    <p>The key trick is called the <strong>Zero Product Property</strong>:</p>
+    <div class="tip-box">
+      If $A \times B = 0$, then either $A = 0$ or $B = 0$ (or both).
+    </div>
+    <p>So if we can factor the left side into two things multiplying to zero, we can solve each piece separately.</p>
+
+    <h2>2. Step-by-step method</h2>
+    <ol>
+      <li>Make sure the equation equals zero.</li>
+      <li>Factor the left side.</li>
+      <li>Set each factor equal to zero.</li>
+      <li>Solve the simple equations.</li>
+    </ol>
+
+    <h2>3. Worked examples</h2>
+
+    <div class="example">
+      <strong>Example 1 (the one you tried)</strong><br>
+      Solve: $x^2 - 5x + 6 = 0$<br><br>
+      Step 1: Already equals zero.<br>
+      Step 2: Factor → $(x - 2)(x - 3) = 0$<br>
+      Step 3: Set each factor to zero:<br>
+      $x - 2 = 0$ or $x - 3 = 0$<br>
+      Step 4: $x = 2$ or $x = 3$
+    </div>
+
+    <div class="example">
+      <strong>Example 2</strong><br>
+      Solve: $x^2 + 2x - 15 = 0$<br><br>
+      Factor: $(x + 5)(x - 3) = 0$<br>
+      $x + 5 = 0$ → $x = -5$<br>
+      $x - 3 = 0$ → $x = 3$<br>
+      Solutions: $x = -5$ or $x = 3$
+    </div>
+
+    <div class="example">
+      <strong>Example 3 (difference of squares)</strong><br>
+      Solve: $x^2 - 16 = 0$<br><br>
+      Factor: $(x - 4)(x + 4) = 0$<br>
+      $x = 4$ or $x = -4$
+    </div>
+
+    <h2>4. What went wrong in your notes</h2>
+    <p>You moved terms around and then took the square root while there was still an $x$ on the right side. That only works for equations like $x^2 = 25$.</p>
+    <p>For $x^2 - 5x + 6 = 0$, factoring is the clean way (at this level).</p>
+
+    <div class="warning-box">
+      Never take the square root of both sides if one side still has an $x$ term that isn’t under a square.
+    </div>
+
+    <h2>5. You try</h2>
+    <ul>
+      <li>$x^2 - 7x + 12 = 0$</li>
+      <li>$x^2 + 5x + 6 = 0$</li>
+      <li>$x^2 - 9 = 0$</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      (Answers: $x=3$ or $4$; $x=-2$ or $-3$; $x=3$ or $-3$)
+    </p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="factoring.html" class="btn btn-outline">← Previous</a>
+      <a href="../index.html" class="btn btn-outline" style="margin-left: 8px;">Home</a>
+      <a href="../weekly.html" class="btn" style="margin-left: 8px;">Weekly Quiz →</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "Solve: $x^2 - 5x + 6 = 0$",
+        options: ["$x = 2$ or $x = 3$", "$x = -2$ or $x = -3$", "$x = 1$ or $x = 6$", "$x = 5$ or $x = 6$"],
+        correct: 0,
+        explanation: "Factors to $(x-2)(x-3)=0$, so $x=2$ or $x=3$."
+      },
+      {
+        question: "Solve: $x^2 + 7x + 12 = 0$",
+        options: ["$x = -3$ or $x = -4$", "$x = 3$ or $x = 4$", "$x = -2$ or $x = -6$", "$x = 1$ or $x = 12$"],
+        correct: 0,
+        explanation: "Factors to $(x+3)(x+4)=0$."
+      },
+      {
+        question: "Solve: $x^2 - 16 = 0$",
+        options: ["$x = 4$ only", "$x = 4$ or $x = -4$", "$x = 8$ or $x = -8$", "$x = 2$ or $x = -2$"],
+        correct: 1,
+        explanation: "Difference of squares: $(x-4)(x+4)=0$."
+      },
+      {
+        question: "Solve: $x^2 - 8x + 15 = 0$",
+        options: ["$x = 3$ or $x = 5$", "$x = -3$ or $x = -5$", "$x = 1$ or $x = 15$", "$x = 2$ or $x = 6$"],
+        correct: 0,
+        explanation: "Factors to $(x-3)(x-5)=0$."
+      },
+      {
+        question: "Why do we set each factor equal to zero?",
+        options: [
+          "Because it looks nice",
+          "Because of the Zero Product Property: if A×B=0 then A=0 or B=0",
+          "So we can take square roots",
+          "It is only needed for positive numbers"
+        ],
+        correct: 1,
+        explanation: "That’s the whole reason factoring works for solving equations."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'quadratics');
+      markLessonDone('quadratics');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
