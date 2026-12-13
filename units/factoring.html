@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3 — Factoring | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 3 — Factoring</h1>
+    <p class="subtitle">Turning expressions into products (the key skill for quadratics)</p>
+
+    <h2>1. What does “factoring” mean?</h2>
+    <p>Factoring means rewriting an expression as a <strong>product</strong> of simpler expressions.</p>
+    <p>Example: $12 = 3 \times 4$. We factored 12.</p>
+    <p>In algebra we do the same thing with expressions that have $x$.</p>
+
+    <h2>2. Difference of Squares (super important)</h2>
+    <p>Whenever you see something that looks like $a^2 - b^2$, you can always factor it as:</p>
+    <p style="font-size: 1.3rem; text-align: center; margin: 20px 0;">$a^2 - b^2 = (a - b)(a + b)$</p>
+
+    <div class="example">
+      <strong>Classic example</strong><br>
+      $x^2 - 9$<br>
+      This is $x^2 - 3^2$<br>
+      So $x^2 - 9 = (x - 3)(x + 3)$
+    </div>
+
+    <div class="example">
+      <strong>Another one</strong><br>
+      $x^2 - 25 = (x - 5)(x + 5)$<br>
+      $4x^2 - 9 = (2x - 3)(2x + 3)$
+    </div>
+
+    <div class="tip-box">
+      Look for two perfect squares with a minus sign between them. That’s your signal.
+    </div>
+
+    <h2>3. Simple trinomials ($x^2 + bx + c$)</h2>
+    <p>For expressions like $x^2 + 5x + 6$, we look for two numbers that:</p>
+    <ul>
+      <li><strong>Multiply</strong> to the last number ($c$)</li>
+      <li><strong>Add</strong> to the middle number ($b$)</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example: $x^2 + 5x + 6$</strong><br>
+      Need two numbers that multiply to 6 and add to 5.<br>
+      $2$ and $3$ work ($2 \times 3 = 6$, $2 + 3 = 5$).<br>
+      So $x^2 + 5x + 6 = (x + 2)(x + 3)$
+    </div>
+
+    <div class="example">
+      <strong>Example: $x^2 - 5x + 6$</strong><br>
+      Numbers that multiply to 6 and add to −5: <strong>−2</strong> and <strong>−3</strong>.<br>
+      $x^2 - 5x + 6 = (x - 2)(x - 3)$
+    </div>
+
+    <div class="example">
+      <strong>Example: $x^2 + x - 6$</strong><br>
+      Numbers that multiply to −6 and add to +1: <strong>3</strong> and <strong>−2</strong>.<br>
+      $x^2 + x - 6 = (x + 3)(x - 2)$
+    </div>
+
+    <div class="warning-box">
+      <strong>Tip for signs:</strong><br>
+      • If the last number is positive and middle is positive → both numbers positive<br>
+      • If the last number is positive and middle is negative → both numbers negative<br>
+      • If the last number is negative → one positive, one negative
+    </div>
+
+    <h2>4. You try</h2>
+    <ul>
+      <li>Factor $x^2 - 16$</li>
+      <li>Factor $x^2 + 7x + 12$</li>
+      <li>Factor $x^2 - 8x + 15$</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      (Answers: $(x-4)(x+4)$, $(x+3)(x+4)$, $(x-3)(x-5)$)
+    </p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="exponents.html" class="btn btn-outline">← Previous</a>
+      <a href="../index.html" class="btn btn-outline" style="margin-left: 8px;">Home</a>
+      <a href="quadratics.html" class="btn" style="margin-left: 8px;">Next Unit →</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "Factor: $x^2 - 9$",
+        options: ["$(x-3)(x-3)$", "$(x-3)(x+3)$", "$(x+9)(x-1)$", "Cannot be factored"],
+        correct: 1,
+        explanation: "Difference of squares: $x^2 - 3^2 = (x-3)(x+3)$."
+      },
+      {
+        question: "Factor: $x^2 + 6x + 8$",
+        options: ["$(x+2)(x+4)$", "$(x+1)(x+8)$", "$(x-2)(x-4)$", "$(x+2)(x-4)$"],
+        correct: 0,
+        explanation: "Numbers that multiply to 8 and add to 6: 2 and 4."
+      },
+      {
+        question: "Factor: $x^2 - 7x + 12$",
+        options: ["$(x-3)(x-4)$", "$(x+3)(x+4)$", "$(x-2)(x-6)$", "$(x-1)(x-12)$"],
+        correct: 0,
+        explanation: "Numbers that multiply to 12 and add to −7: −3 and −4."
+      },
+      {
+        question: "Factor: $x^2 - 25$",
+        options: ["$(x-5)(x-5)$", "$(x-5)(x+5)$", "$(x+25)(x-1)$", "$x(x-25)$"],
+        correct: 1,
+        explanation: "Difference of squares: $x^2 - 5^2 = (x-5)(x+5)$."
+      },
+      {
+        question: "Factor: $x^2 + 2x - 15$",
+        options: ["$(x+5)(x-3)$", "$(x+3)(x-5)$", "$(x+15)(x-1)$", "$(x-5)(x-3)$"],
+        correct: 0,
+        explanation: "Numbers that multiply to −15 and add to +2: 5 and −3."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'factoring');
+      markLessonDone('factoring');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
