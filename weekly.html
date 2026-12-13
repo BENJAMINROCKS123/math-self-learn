@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Quiz | Math Self-Learn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="weekly.html" class="active">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Weekly Review Quiz</h1>
+    <p class="subtitle">Mixed questions from all units. Do this once a week to lock the knowledge in.</p>
+
+    <div class="card" style="margin-bottom: 28px;">
+      <p style="margin:0; color: var(--text-muted);">
+        This quiz pulls questions from Function Notation, Exponent Rules, Factoring, and Solving Quadratics. 
+        Aim for 80%+ before moving on to new topics later.
+      </p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="index.html" class="btn btn-outline">← Back to Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Mixed weekly questions
+    const questions = [
+      // Functions
+      {
+        question: "If $f(x) = 3x - 4$, what is $f(5)$?",
+        options: ["11", "15", "19", "1"],
+        correct: 0,
+        explanation: "$f(5) = 3(5) - 4 = 15 - 4 = 11$"
+      },
+      {
+        question: "If $g(x) = x^2 + 2$, what is $g(-3)$?",
+        options: ["11", "7", "-7", "5"],
+        correct: 0,
+        explanation: "$g(-3) = (-3)^2 + 2 = 9 + 2 = 11$"
+      },
+      // Exponents
+      {
+        question: "Simplify: $(3x^2)(4x^5)$",
+        options: ["$12x^7$", "$12x^{10}$", "$7x^7$", "$12x$"],
+        correct: 0,
+        explanation: "Numbers multiply to 12, exponents add: $2+5=7$."
+      },
+      {
+        question: "Simplify: $\\dfrac{20x^8}{4x^3}$",
+        options: ["$5x^5$", "$5x^{11}$", "$16x^5$", "$5x$"],
+        correct: 0,
+        explanation: "$20/4=5$, $8-3=5$ → $5x^5$"
+      },
+      // Factoring
+      {
+        question: "Factor: $x^2 - 36$",
+        options: ["$(x-6)(x+6)$", "$(x-6)(x-6)$", "$(x+6)(x+6)$", "$x(x-36)$"],
+        correct: 0,
+        explanation: "Difference of squares."
+      },
+      {
+        question: "Factor: $x^2 - 9x + 20$",
+        options: ["$(x-4)(x-5)$", "$(x+4)(x+5)$", "$(x-2)(x-10)$", "$(x-1)(x-20)$"],
+        correct: 0,
+        explanation: "Numbers that multiply to 20 and add to −9: −4 and −5."
+      },
+      // Quadratics
+      {
+        question: "Solve: $x^2 - 6x + 8 = 0$",
+        options: ["$x=2$ or $x=4$", "$x=-2$ or $x=-4$", "$x=1$ or $x=8$", "$x=2$ or $x=-4$"],
+        correct: 0,
+        explanation: "Factors to $(x-2)(x-4)=0$."
+      },
+      {
+        question: "Solve: $x^2 - 49 = 0$",
+        options: ["$x=7$ only", "$x=7$ or $x=-7$", "$x=49$", "$x=7$ or $x=0$"],
+        correct: 1,
+        explanation: "$(x-7)(x+7)=0$"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // We pass null for unitId so it doesn't overwrite a specific unit's score
+      createQuiz('quiz-container', questions, null);
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
