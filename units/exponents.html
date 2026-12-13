@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2 — Exponent Rules | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 2 — Exponent Rules</h1>
+    <p class="subtitle">The rules you need when variables have exponents</p>
+
+    <h2>1. Quick reminder</h2>
+    <p>$x^n$ means $x$ multiplied by itself $n$ times.</p>
+    <p>$x^3 = x \cdot x \cdot x$</p>
+
+    <h2>2. The three rules you actually need</h2>
+
+    <h3>Rule 1: Multiplying same base → add exponents</h3>
+    <p style="font-size: 1.2rem; text-align: center;">$x^a \cdot x^b = x^{a+b}$</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      $x^3 \cdot x^4 = x^{3+4} = x^7$<br>
+      $2x^2 \cdot 3x^5 = 6x^{7}$
+    </div>
+
+    <h3>Rule 2: Dividing same base → subtract exponents</h3>
+    <p style="font-size: 1.2rem; text-align: center;">$\dfrac{x^a}{x^b} = x^{a-b}$</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      $\dfrac{x^7}{x^3} = x^{7-3} = x^4$
+    </div>
+
+    <h3>Rule 3: Power of a power → multiply exponents</h3>
+    <p style="font-size: 1.2rem; text-align: center;">$(x^a)^b = x^{a \cdot b}$</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      $(x^3)^4 = x^{12}$<br>
+      $(2x^2)^3 = 2^3 \cdot x^{6} = 8x^6$
+    </div>
+
+    <h2>3. Combining them (the important part)</h2>
+    <p>Most questions mix the rules.</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      Simplify: $(2x^3)(3x^2)$<br><br>
+      Numbers: $2 \times 3 = 6$<br>
+      Variables: $x^3 \cdot x^2 = x^{5}$<br>
+      Answer: $6x^5$
+    </div>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      Simplify: $\dfrac{12x^5}{3x^2}$<br><br>
+      Numbers: $12 \div 3 = 4$<br>
+      Variables: $x^{5-2} = x^3$<br>
+      Answer: $4x^3$
+    </div>
+
+    <div class="warning-box">
+      <strong>Common mistake:</strong> When you see $(2x^3)(3x^2)$, some people write $6x^6$ (multiplying the exponents instead of adding). Don’t do that. Only multiply exponents when it’s a power of a power: $(x^3)^2$.
+    </div>
+
+    <h2>4. You try</h2>
+    <ul>
+      <li>$(5x^2)(2x^4)$ → ?</li>
+      <li>$\dfrac{18x^6}{3x^2}$ → ?</li>
+      <li>$(x^4)^3$ → ?</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">(Answers: $10x^6$, $6x^4$, $x^{12}$)</p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="functions.html" class="btn btn-outline">← Previous</a>
+      <a href="../index.html" class="btn btn-outline" style="margin-left: 8px;">Home</a>
+      <a href="factoring.html" class="btn" style="margin-left: 8px;">Next Unit →</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "Simplify: $x^4 \cdot x^3$",
+        options: ["$x^{12}$", "$x^7$", "$x$", "$2x^7$"],
+        correct: 1,
+        explanation: "When multiplying same base, add exponents: $4+3=7$."
+      },
+      {
+        question: "Simplify: $(2x^3)(4x^2)$",
+        options: ["$8x^5$", "$8x^6$", "$6x^5$", "$8x$"],
+        correct: 0,
+        explanation: "Numbers: $2 \times 4 = 8$. Exponents: $3+2=5$. So $8x^5$."
+      },
+      {
+        question: "Simplify: $\\dfrac{x^8}{x^3}$",
+        options: ["$x^{11}$", "$x^5$", "$x^{24}$", "$x$"],
+        correct: 1,
+        explanation: "When dividing same base, subtract exponents: $8-3=5$."
+      },
+      {
+        question: "Simplify: $(x^2)^5$",
+        options: ["$x^7$", "$x^{10}$", "$x^3$", "$2x^5$"],
+        correct: 1,
+        explanation: "Power of a power: multiply the exponents. $2 \times 5 = 10$."
+      },
+      {
+        question: "Simplify: $\\dfrac{15x^6}{5x^2}$",
+        options: ["$3x^4$", "$3x^3$", "$10x^4$", "$3x^8$"],
+        correct: 0,
+        explanation: "Numbers: $15 \div 5 = 3$. Exponents: $6-2=4$. Answer: $3x^4$."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'exponents');
+      markLessonDone('exponents');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
