@@ -29,3 +29,6 @@ Personal self-learning website for Algebra 1, focused on your weak spots:
 Pure HTML + CSS + JavaScript. Math rendered with KaTeX. Ready for GitHub Pages.
 
 Made for Benjamin.
+
+---
+Site URL: https://benjaminrocks123.github.io/math-self-learn/
