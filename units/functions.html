@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1 — Function Notation | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 1 — Function Notation</h1>
+    <p class="subtitle">What $f(x)$ actually means and how to use it</p>
+
+    <h2>1. What is a function?</h2>
+    <p>A function is just a rule that takes an input and gives you exactly one output.</p>
+    <p>Think of it like a machine:</p>
+    <ul>
+      <li>You put a number in</li>
+      <li>The machine does something to it</li>
+      <li>One number comes out</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example machine:</strong> “Multiply by 2, then add 3”<br>
+      Input 4 → $2 \times 4 + 3 = 11$ → Output 11
+    </div>
+
+    <h2>2. The fancy way of writing it: $f(x)$</h2>
+    <p>Instead of saying “the machine”, mathematicians write:</p>
+    <p style="font-size: 1.3rem; text-align: center; margin: 20px 0;">$f(x) = 2x + 3$</p>
+    <p>This means:</p>
+    <ul>
+      <li>$f$ is the name of the function (you can also use $g$, $h$, etc.)</li>
+      <li>$x$ is the input (a placeholder)</li>
+      <li>$2x + 3$ is the rule</li>
+    </ul>
+
+    <div class="tip-box">
+      <strong>Important:</strong> $f(x)$ does <em>not</em> mean $f$ times $x$. It means “the function $f$ evaluated at $x$” or “plug $x$ into $f$".
+    </div>
+
+    <h2>3. How to evaluate a function</h2>
+    <p>When you see $f(4)$, it means: “take the rule for $f$ and replace every $x$ with 4”.</p>
+
+    <div class="example">
+      <strong>Example 1</strong><br>
+      Given $f(x) = 2x + 3$, find $f(4)$.<br><br>
+      $f(4) = 2(4) + 3 = 8 + 3 = 11$
+    </div>
+
+    <div class="example">
+      <strong>Example 2</strong><br>
+      Given $g(x) = x^2 - 5$, find $g(3)$.<br><br>
+      $g(3) = (3)^2 - 5 = 9 - 5 = 4$
+    </div>
+
+    <div class="example">
+      <strong>Example 3</strong><br>
+      Given $h(x) = 5x - 1$, find $h(-2)$.<br><br>
+      $h(-2) = 5(-2) - 1 = -10 - 1 = -11$
+    </div>
+
+    <h2>4. Common mistakes</h2>
+    <div class="warning-box">
+      <strong>Mistake 1:</strong> Thinking $f(x)$ means $f \times x$. It doesn’t.<br><br>
+      <strong>Mistake 2:</strong> Only replacing the first $x$ and forgetting others.<br>
+      Example: $f(x) = x^2 + 3x$ → $f(2) = 2^2 + 3(2) = 4 + 6 = 10$ (not $4 + 3x$)
+    </div>
+
+    <h2>5. You try (before the quiz)</h2>
+    <p>Given $f(x) = 3x - 7$:</p>
+    <ul>
+      <li>What is $f(5)$?</li>
+      <li>What is $f(0)$?</li>
+      <li>What is $f(-1)$?</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">(Answers: 8, −7, −10)</p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <p style="margin-bottom: 20px;">Answer all questions, then hit Check Answers. You can retry as many times as you want.</p>
+
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="../index.html" class="btn btn-outline">← Back to Home</a>
+      <a href="exponents.html" class="btn" style="margin-left: 12px;">Next Unit →</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "What does $f(x) = 4x + 1$ mean?",
+        options: [
+          "$f$ times $x$ equals $4x + 1$",
+          "The function $f$ takes input $x$ and outputs $4x + 1$",
+          "$f(x)$ is always equal to 1",
+          "You multiply $f$ by $x$ then add 1"
+        ],
+        correct: 1,
+        explanation: "$f(x)$ is function notation. It tells you the rule for the function $f$."
+      },
+      {
+        question: "If $f(x) = 2x + 5$, what is $f(3)$?",
+        options: ["6", "11", "8", "2x + 5"],
+        correct: 1,
+        explanation: "$f(3) = 2(3) + 5 = 6 + 5 = 11$"
+      },
+      {
+        question: "If $g(x) = x^2 - 4$, what is $g(5)$?",
+        options: ["21", "9", "25", "1"],
+        correct: 0,
+        explanation: "$g(5) = 5^2 - 4 = 25 - 4 = 21$"
+      },
+      {
+        question: "If $h(x) = 3x - 2$, what is $h(-4)$?",
+        options: ["-14", "10", "-10", "14"],
+        correct: 0,
+        explanation: "$h(-4) = 3(-4) - 2 = -12 - 2 = -14$"
+      },
+      {
+        question: "True or False: $f(x)$ means $f$ multiplied by $x$.",
+        options: ["True", "False"],
+        correct: 1,
+        explanation: "False. $f(x)$ means ‘the output of function $f$ when the input is $x$’."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'functions');
+      markLessonDone('functions');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
