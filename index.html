@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Self-Learn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 style="margin-bottom: 8px;">Hey Benjamin 👋</h1>
+    <p style="color: var(--text-muted); margin-bottom: 32px;">
+      Focused practice on your weak spots. Do one unit at a time. Lessons actually teach, then you quiz yourself.
+    </p>
+
+    <div class="card" style="margin-bottom: 32px;">
+      <h2>How this works</h2>
+      <ol style="padding-left: 20px; color: var(--text-muted);">
+        <li>Pick a unit below</li>
+        <li>Read the lesson carefully (examples + common mistakes)</li>
+        <li>Do the practice quiz</li>
+        <li>Come back next week and crush the Weekly Quiz</li>
+      </ol>
+    </div>
+
+    <h2 style="margin-bottom: 16px;">Units</h2>
+
+    <div class="unit-grid">
+      <!-- Unit 1 -->
+      <div class="card unit-card">
+        <div class="info">
+          <span class="badge" id="badge-functions">Not started</span>
+          <h3>Unit 1 — Function Notation</h3>
+          <p>What $f(x)$ actually means and how to evaluate functions.</p>
+          <div class="progress-bar"><div class="progress-fill" id="bar-functions" style="width: 0%"></div></div>
+          <div class="progress-text" id="text-functions">Not started</div>
+        </div>
+        <a href="units/functions.html" class="btn">Start</a>
+      </div>
+
+      <!-- Unit 2 -->
+      <div class="card unit-card">
+        <div class="info">
+          <span class="badge" id="badge-exponents">Not started</span>
+          <h3>Unit 2 — Exponent Rules</h3>
+          <p>Multiplying, dividing, and powering expressions with variables.</p>
+          <div class="progress-bar"><div class="progress-fill" id="bar-exponents" style="width: 0%"></div></div>
+          <div class="progress-text" id="text-exponents">Not started</div>
+        </div>
+        <a href="units/exponents.html" class="btn">Start</a>
+      </div>
+
+      <!-- Unit 3 -->
+      <div class="card unit-card">
+        <div class="info">
+          <span class="badge" id="badge-factoring">Not started</span>
+          <h3>Unit 3 — Factoring</h3>
+          <p>Difference of squares and simple trinomials (the key to quadratics).</p>
+          <div class="progress-bar"><div class="progress-fill" id="bar-factoring" style="width: 0%"></div></div>
+          <div class="progress-text" id="text-factoring">Not started</div>
+        </div>
+        <a href="units/factoring.html" class="btn">Start</a>
+      </div>
+
+      <!-- Unit 4 -->
+      <div class="card unit-card">
+        <div class="info">
+          <span class="badge" id="badge-quadratics">Not started</span>
+          <h3>Unit 4 — Solving Quadratics</h3>
+          <p>Solve $x^2 + bx + c = 0$ by factoring. The skill you got stuck on.</p>
+          <div class="progress-bar"><div class="progress-fill" id="bar-quadratics" style="width: 0%"></div></div>
+          <div class="progress-text" id="text-quadratics">Not started</div>
+        </div>
+        <a href="units/quadratics.html" class="btn">Start</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 40px; text-align: center;">
+      <h2>Weekly Review</h2>
+      <p>After you finish some units, come here once a week to lock the knowledge in.</p>
+      <a href="weekly.html" class="btn">Go to Weekly Quiz</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHomeProgress();
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
