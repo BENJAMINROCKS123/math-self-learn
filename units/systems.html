@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 6 — Systems of Equations | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 6 — Systems of Equations</h1>
+    <p class="subtitle">Solving two equations at the same time</p>
+
+    <h2>1. What is a system of equations?</h2>
+    <p>A system is just two (or more) equations that we want to solve together. We look for the values of $x$ and $y$ that work in <strong>both</strong> equations at the same time.</p>
+
+    <div class="example">
+      Example system:<br>
+      $x + y = 10$<br>
+      $x - y = 2$
+    </div>
+
+    <h2>2. Method: Substitution</h2>
+    <p>One easy way is called substitution:</p>
+    <ol>
+      <li>Solve one equation for one variable</li>
+      <li>Plug that expression into the other equation</li>
+      <li>Solve for the remaining variable</li>
+      <li>Go back and find the other one</li>
+    </ol>
+
+    <div class="example">
+      <strong>Worked example</strong><br>
+      $x + y = 10$  (1)<br>
+      $x - y = 2$   (2)<br><br>
+      From (2): $x = y + 2$<br>
+      Plug into (1): $(y + 2) + y = 10$<br>
+      $2y + 2 = 10$<br>
+      $2y = 8$ → $y = 4$<br>
+      Then $x = 4 + 2 = 6$<br>
+      Solution: $x = 6$, $y = 4$
+    </div>
+
+    <h2>3. Another example</h2>
+    <div class="example">
+      $2x + y = 11$<br>
+      $x - y = 1$<br><br>
+      From the second: $x = y + 1$<br>
+      Plug in: $2(y + 1) + y = 11$<br>
+      $2y + 2 + y = 11$<br>
+      $3y = 9$ → $y = 3$<br>
+      $x = 3 + 1 = 4$
+    </div>
+
+    <div class="tip-box">
+      Always check your answer by plugging both numbers back into the original equations.
+    </div>
+
+    <h2>4. You try</h2>
+    <p>$x + y = 8$<br>$x - y = 2$</p>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">(Answer: $x = 5$, $y = 3$)</p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="../index.html" class="btn btn-outline">← Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "Solve the system:<br>$x + y = 7$<br>$x - y = 3$",
+        options: ["$x=5$, $y=2$", "$x=4$, $y=3$", "$x=3$, $y=4$", "$x=2$, $y=5$"],
+        correct: 0,
+        explanation: "Add the equations: $2x = 10$ → $x=5$, then $y=2$."
+      },
+      {
+        question: "Solve:<br>$x + y = 10$<br>$x - y = 4$",
+        options: ["$x=7$, $y=3$", "$x=6$, $y=4$", "$x=5$, $y=5$", "$x=8$, $y=2$"],
+        correct: 0,
+        explanation: "$2x=14$ → $x=7$, $y=3$."
+      },
+      {
+        question: "If $y = 2x$ and $x + y = 9$, what is $x$?",
+        options: ["3", "4", "5", "6"],
+        correct: 0,
+        explanation: "$x + 2x = 9$ → $3x=9$ → $x=3$."
+      },
+      {
+        question: "Solve:<br>$2x + y = 11$<br>$x - y = 1$",
+        options: ["$x=4$, $y=3$", "$x=3$, $y=4$", "$x=5$, $y=1$", "$x=2$, $y=7$"],
+        correct: 0,
+        explanation: "From second: $x = y+1$. Substitute to get $y=3$, $x=4$."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'systems');
+      markLessonDone('systems');
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
