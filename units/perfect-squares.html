@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5 — Perfect Square Trinomials | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 5 — Perfect Square Trinomials</h1>
+    <p class="subtitle">The special quadratics that are very easy once you recognise them</p>
+
+    <h2>1. What is a perfect square trinomial?</h2>
+    <p>A perfect square trinomial is an expression that comes from squaring a binomial.</p>
+    <p>Two main patterns:</p>
+
+    <p style="font-size: 1.25rem; text-align: center; margin: 20px 0;">
+      $(x + a)^2 = x^2 + 2ax + a^2$<br>
+      $(x - a)^2 = x^2 - 2ax + a^2$
+    </p>
+
+    <div class="example">
+      <strong>Examples</strong><br>
+      $(x + 5)^2 = x^2 + 10x + 25$<br>
+      $(x - 7)^2 = x^2 - 14x + 49$<br>
+      $(x + 13)^2 = x^2 + 26x + 169$
+    </div>
+
+    <h2>2. How to recognise them quickly</h2>
+    <p>Look at the first and last terms. Ask:</p>
+    <ul>
+      <li>Is the first term a perfect square? ($x^2$, $4x^2$, $9x^2$…)</li>
+      <li>Is the last term a perfect square? (1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169…)</li>
+      <li>Is the middle term exactly twice the product of the square roots?</li>
+    </ul>
+
+    <div class="example">
+      <strong>Check $x^2 + 26x + 169$</strong><br>
+      First term: $x^2$ → square root is $x$<br>
+      Last term: $169$ → square root is $13$<br>
+      Middle should be $2 \times x \times 13 = 26x$ → Yes!<br>
+      So it is $(x + 13)^2$
+    </div>
+
+    <h2>3. Solving the equation</h2>
+    <p>Once you factor it as a perfect square, set it equal to zero:</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      $x^2 + 26x + 169 = 0$<br>
+      $(x + 13)^2 = 0$<br>
+      $x + 13 = 0$<br>
+      $x = -13$
+    </div>
+
+    <div class="example">
+      <strong>Another one</strong><br>
+      $x^2 - 14x + 49 = 0$<br>
+      $(x - 7)^2 = 0$<br>
+      $x = 7$
+    </div>
+
+    <div class="warning-box">
+      <strong>Common mistake:</strong> Trying to divide or move terms around instead of recognising the perfect square pattern. That’s what happened in your notebook.
+    </div>
+
+    <h2>4. You try</h2>
+    <ul>
+      <li>Factor and solve: $x^2 + 12x + 36 = 0$</li>
+      <li>Factor and solve: $x^2 - 20x + 100 = 0$</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      (Answers: $x = -6$; $x = 10$)
+    </p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="quadratics.html" class="btn btn-outline">← Previous</a>
+      <a href="../index.html" class="btn btn-outline" style="margin-left: 8px;">Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "Factor: $x^2 + 10x + 25$",
+        options: ["$(x+5)^2$", "$(x+5)(x-5)$", "$(x+10)(x+2.5)$", "$(x+25)(x+1)$"],
+        correct: 0,
+        explanation: "This is $(x+5)^2$."
+      },
+      {
+        question: "Solve: $x^2 + 10x + 25 = 0$",
+        options: ["$x = -5$", "$x = 5$", "$x = -5$ or $x = 5$", "$x = -10$"],
+        correct: 0,
+        explanation: "$(x+5)^2 = 0$ → $x = -5$"
+      },
+      {
+        question: "Factor: $x^2 - 14x + 49$",
+        options: ["$(x-7)^2$", "$(x+7)^2$", "$(x-7)(x+7)$", "$(x-49)(x-1)$"],
+        correct: 0,
+        explanation: "Perfect square: $(x-7)^2$"
+      },
+      {
+        question: "Solve: $x^2 + 26x + 169 = 0$",
+        options: ["$x = -13$", "$x = 13$", "$x = -26$", "$x = -13$ or $x = 13$"],
+        correct: 0,
+        explanation: "$(x+13)^2 = 0$ → $x = -13$"
+      },
+      {
+        question: "Is $x^2 + 8x + 16$ a perfect square?",
+        options: ["Yes, $(x+4)^2$", "Yes, $(x+8)^2$", "No", "Yes, $(x-4)^2$"],
+        correct: 0,
+        explanation: "Yes — middle term is $2 \times 4 \times x = 8x$."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'perfect-squares');
+      markLessonDone('perfect-squares');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
