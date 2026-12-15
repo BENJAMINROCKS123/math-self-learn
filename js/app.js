@@ -2,14 +2,17 @@
 
 const STORAGE_KEY = 'mathSelfLearnProgress';
 
-// Default progress structure
 const defaultProgress = {
   units: {
     functions: { lessonDone: false, quizScore: null, quizTotal: null },
     exponents: { lessonDone: false, quizScore: null, quizTotal: null },
     factoring: { lessonDone: false, quizScore: null, quizTotal: null },
     quadratics: { lessonDone: false, quizScore: null, quizTotal: null },
-    'perfect-squares': { lessonDone: false, quizScore: null, quizTotal: null }
+    'perfect-squares': { lessonDone: false, quizScore: null, quizTotal: null },
+    systems: { lessonDone: false, quizScore: null, quizTotal: null },
+    geometry: { lessonDone: false, quizScore: null, quizTotal: null },
+    trig: { lessonDone: false, quizScore: null, quizTotal: null },
+    percentages: { lessonDone: false, quizScore: null, quizTotal: null }
   },
   weeklyQuizzes: []
 };
@@ -19,7 +22,6 @@ function getProgress() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(defaultProgress);
     const parsed = JSON.parse(raw);
-    // Merge so new units appear even if old progress exists
     return {
       ...structuredClone(defaultProgress),
       ...parsed,
@@ -64,7 +66,6 @@ function getUnitStatus(unitId) {
   return 'not-started';
 }
 
-// Simple quiz engine
 function createQuiz(containerId, questions, unitId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -181,9 +182,8 @@ function createQuiz(containerId, questions, unitId) {
   }
 }
 
-// Helper to update home page progress bars
 function updateHomeProgress() {
-  const units = ['functions', 'exponents', 'factoring', 'quadratics', 'perfect-squares'];
+  const units = ['functions', 'exponents', 'factoring', 'quadratics', 'perfect-squares', 'systems', 'geometry', 'trig', 'percentages'];
   units.forEach(id => {
     const status = getUnitStatus(id);
     const badge = document.getElementById(`badge-${id}`);
