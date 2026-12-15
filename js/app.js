@@ -8,7 +8,8 @@ const defaultProgress = {
     functions: { lessonDone: false, quizScore: null, quizTotal: null },
     exponents: { lessonDone: false, quizScore: null, quizTotal: null },
     factoring: { lessonDone: false, quizScore: null, quizTotal: null },
-    quadratics: { lessonDone: false, quizScore: null, quizTotal: null }
+    quadratics: { lessonDone: false, quizScore: null, quizTotal: null },
+    'perfect-squares': { lessonDone: false, quizScore: null, quizTotal: null }
   },
   weeklyQuizzes: []
 };
@@ -17,7 +18,13 @@ function getProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(defaultProgress);
-    return { ...structuredClone(defaultProgress), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    // Merge so new units appear even if old progress exists
+    return {
+      ...structuredClone(defaultProgress),
+      ...parsed,
+      units: { ...defaultProgress.units, ...parsed.units }
+    };
   } catch {
     return structuredClone(defaultProgress);
   }
@@ -40,7 +47,7 @@ function saveQuizResult(unitId, score, total) {
   if (p.units[unitId]) {
     p.units[unitId].quizScore = score;
     p.units[unitId].quizTotal = total;
-    p.units[unitId].lessonDone = true; // finishing quiz also counts as done
+    p.units[unitId].lessonDone = true;
     saveProgress(p);
   }
 }
@@ -89,7 +96,6 @@ function createQuiz(containerId, questions, unitId) {
         `;
         label.addEventListener('click', () => {
           if (submitted) return;
-          // clear previous selection styling
           optionsEl.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
           label.classList.add('selected');
           currentAnswers[idx] = optIdx;
@@ -98,7 +104,6 @@ function createQuiz(containerId, questions, unitId) {
       });
     });
 
-    // Actions
     const actions = document.createElement('div');
     actions.className = 'quiz-actions';
     actions.innerHTML = `
@@ -144,19 +149,16 @@ function createQuiz(containerId, questions, unitId) {
       }
     });
 
-    // Show score
     const scoreDiv = document.createElement('div');
     scoreDiv.className = 'score-display';
     scoreDiv.innerHTML = `Score: ${score} / ${questions.length}`;
     container.insertBefore(scoreDiv, container.querySelector('.quiz-actions'));
 
-    // Save
     if (unitId) saveQuizResult(unitId, score, questions.length);
 
     document.getElementById('submit-quiz').style.display = 'none';
     document.getElementById('retry-quiz').style.display = 'inline-block';
 
-    // Render KaTeX if present
     if (window.renderMathInElement) {
       renderMathInElement(container, {
         delimiters: [
@@ -169,7 +171,6 @@ function createQuiz(containerId, questions, unitId) {
 
   render();
 
-  // Initial KaTeX
   if (window.renderMathInElement) {
     renderMathInElement(container, {
       delimiters: [
@@ -182,7 +183,7 @@ function createQuiz(containerId, questions, unitId) {
 
 // Helper to update home page progress bars
 function updateHomeProgress() {
-  const units = ['functions', 'exponents', 'factoring', 'quadratics'];
+  const units = ['functions', 'exponents', 'factoring', 'quadratics', 'perfect-squares'];
   units.forEach(id => {
     const status = getUnitStatus(id);
     const badge = document.getElementById(`badge-${id}`);
