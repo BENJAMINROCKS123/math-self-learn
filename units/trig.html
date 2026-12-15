@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 8 — Intro to Trigonometry | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 8 — Intro to Trigonometry</h1>
+    <p class="subtitle">sin, cos, tan – the basics on right triangles</p>
+
+    <h2>1. The three main ratios</h2>
+    <p>In a right-angled triangle, for an angle $\theta$:</p>
+
+    <p style="font-size: 1.25rem; text-align: center; margin: 20px 0;">
+      $\sin \theta = \dfrac{\text{opposite}}{\text{hypotenuse}}$<br><br>
+      $\cos \theta = \dfrac{\text{adjacent}}{\text{hypotenuse}}$<br><br>
+      $\tan \theta = \dfrac{\text{opposite}}{\text{adjacent}}$
+    </p>
+
+    <div class="tip-box">
+      Memory trick: <strong>SOH CAH TOA</strong><br>
+      Sine = Opposite / Hypotenuse<br>
+      Cosine = Adjacent / Hypotenuse<br>
+      Tangent = Opposite / Adjacent
+    </div>
+
+    <h2>2. How to use them</h2>
+    <div class="example">
+      <strong>Example</strong><br>
+      Right triangle: opposite side to $\theta$ is 3, hypotenuse is 5.<br>
+      $\sin \theta = \dfrac{3}{5} = 0.6$
+    </div>
+
+    <div class="example">
+      <strong>Example 2</strong><br>
+      Opposite = 4, adjacent = 3.<br>
+      $\tan \theta = \dfrac{4}{3}$
+    </div>
+
+    <h2>3. Finding a missing side</h2>
+    <p>If you know an angle and one side, you can find another side.</p>
+
+    <div class="example">
+      Angle $30^\circ$, hypotenuse = 10, find opposite side.<br>
+      $\sin 30^\circ = 0.5 = \dfrac{\text{opp}}{10}$<br>
+      opp $= 5$
+    </div>
+
+    <h2>4. You try</h2>
+    <p>Opposite = 5, hypotenuse = 13. What is $\sin \theta$?</p>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">(Answer: $5/13$)</p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="../index.html" class="btn btn-outline">← Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "What does SOH stand for?",
+        options: ["Sine = Opposite / Hypotenuse", "Sine = Adjacent / Hypotenuse", "Cosine = Opposite / Adjacent", "Tangent = Opposite / Hypotenuse"],
+        correct: 0,
+        explanation: "SOH = Sine = Opposite over Hypotenuse."
+      },
+      {
+        question: "Opposite = 3, hypotenuse = 5. $\\sin \\theta = $?",
+        options: ["$3/5$", "$5/3$", "$3/4$", "$4/5$"],
+        correct: 0,
+        explanation: "$\\sin = \\text{opp}/\\text{hyp} = 3/5$"
+      },
+      {
+        question: "Adjacent = 4, hypotenuse = 5. $\\cos \\theta = $?",
+        options: ["$4/5$", "$3/5$", "$5/4$", "$4/3$"],
+        correct: 0,
+        explanation: "$\\cos = \\text{adj}/\\text{hyp} = 4/5$"
+      },
+      {
+        question: "Opposite = 5, adjacent = 12. $\\tan \\theta = $?",
+        options: ["$5/12$", "$12/5$", "$5/13$", "$12/13$"],
+        correct: 0,
+        explanation: "$\\tan = \\text{opp}/\\text{adj} = 5/12$"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'trig');
+      markLessonDone('trig');
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
