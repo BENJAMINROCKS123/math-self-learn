@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 7 — Geometry (Triangles & Pythagoras) | Math Self-Learn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Math Self-Learn</div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../weekly.html">Weekly Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container lesson">
+    <h1>Unit 7 — Geometry: Triangles & Pythagoras</h1>
+    <p class="subtitle">The most useful triangle rule in all of math</p>
+
+    <h2>1. Right-angled triangles</h2>
+    <p>A right-angled triangle has one angle that is exactly $90^\circ$.</p>
+    <p>The side opposite the right angle is called the <strong>hypotenuse</strong> (always the longest side).</p>
+
+    <h2>2. Pythagoras Theorem</h2>
+    <p style="font-size: 1.4rem; text-align: center; margin: 24px 0;">
+      $a^2 + b^2 = c^2$
+    </p>
+    <p>Where $c$ is the hypotenuse, and $a$ and $b$ are the other two sides.</p>
+
+    <div class="example">
+      <strong>Example</strong><br>
+      A triangle has sides 3 and 4. What is the hypotenuse?<br><br>
+      $3^2 + 4^2 = c^2$<br>
+      $9 + 16 = c^2$<br>
+      $25 = c^2$ → $c = 5$
+    </div>
+
+    <div class="example">
+      <strong>Example 2</strong><br>
+      Hypotenuse is 13, one side is 5. Find the other side.<br><br>
+      $5^2 + b^2 = 13^2$<br>
+      $25 + b^2 = 169$<br>
+      $b^2 = 144$ → $b = 12$
+    </div>
+
+    <h2>3. Common Pythagorean triples</h2>
+    <p>These are whole-number sides that work:</p>
+    <ul>
+      <li>3, 4, 5</li>
+      <li>5, 12, 13</li>
+      <li>6, 8, 10 (just 3-4-5 doubled)</li>
+      <li>7, 24, 25</li>
+      <li>8, 15, 17</li>
+    </ul>
+
+    <div class="tip-box">
+      Always square the numbers first, then add or subtract, then take the square root at the end.
+    </div>
+
+    <h2>4. You try</h2>
+    <ul>
+      <li>Sides 6 and 8 → hypotenuse?</li>
+      <li>Hypotenuse 10, one side 6 → other side?</li>
+    </ul>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">(Answers: 10 and 8)</p>
+
+    <hr style="border-color: var(--border); margin: 40px 0;">
+
+    <h2>Practice Quiz</h2>
+    <div id="quiz-container"></div>
+
+    <div style="margin-top: 40px;">
+      <a href="../index.html" class="btn btn-outline">← Home</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "A right triangle has legs 5 and 12. What is the hypotenuse?",
+        options: ["13", "17", "10", "15"],
+        correct: 0,
+        explanation: "$5^2 + 12^2 = 25 + 144 = 169 = 13^2$"
+      },
+      {
+        question: "Hypotenuse is 10, one leg is 6. Other leg?",
+        options: ["8", "4", "7", "9"],
+        correct: 0,
+        explanation: "$6^2 + b^2 = 10^2$ → $36 + b^2 = 100$ → $b^2 = 64$ → $b=8$"
+      },
+      {
+        question: "Which of these is a Pythagorean triple?",
+        options: ["3, 4, 5", "2, 3, 4", "5, 6, 7", "4, 5, 6"],
+        correct: 0,
+        explanation: "$3^2 + 4^2 = 9+16=25=5^2$"
+      },
+      {
+        question: "Legs are 8 and 15. Hypotenuse?",
+        options: ["17", "20", "23", "16"],
+        correct: 0,
+        explanation: "$8^2 + 15^2 = 64 + 225 = 289 = 17^2$"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createQuiz('quiz-container', questions, 'geometry');
+      markLessonDone('geometry');
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
